@@ -5,8 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 const HOLD_DURATION_MS = 500;
 const REWIND_DURATION_MS = 250;
 const LAUNCH_FLASH_MS = 150;
-const WORKBENCH_URL =
-  process.env.NEXT_PUBLIC_HIDDEN_PAGE_URL || "/workbench";
+const WORKBENCH_PATH = "/workbench";
 
 const RING_SIZE = 88;
 const RING_STROKE = 3;
@@ -79,7 +78,9 @@ export default function HoldToLaunchWorkbench() {
         setProgress(100);
 
         launchTimerRef.current = window.setTimeout(() => {
-          window.location.assign(WORKBENCH_URL);
+          // /workbench is an external proxy rewrite in next.config.mjs, so full navigation is required.
+          // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+          window.location.assign(WORKBENCH_PATH);
         }, LAUNCH_FLASH_MS);
         return;
       }
