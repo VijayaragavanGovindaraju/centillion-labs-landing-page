@@ -1,0 +1,30 @@
+# Centillion Labs
+
+> Operational intelligence at mission speed.
+
+Centillion Labs is an independent implementation, architecture, and governance partner for **Palantir Foundry & AIP** across **Pharma & Life Sciences** and **BFSI**.
+
+## Grounded Architectural Facts
+- Foundry Layers: 05
+- Core Modules: 10
+- Governance Pillars: 04
+- Audit Lineage & RBAC: 100%
+
+## Service Pillars
+- Foundry & AIP Deployment
+- Data & AI Strategy
+- Platform Enablement & Acceleration
+- Palantir Platform Governance
+
+## Architecture & Modules
+- 5-Layer Foundry Stack: 01 Client Layer UI/OSDK, 02 Distribution Processing Fabric, 03 Application Logic Framework, 04 Unified Data Management & Vector Store, 05 External Integrations & Governance
+- Semantic & Kinetic Ontology: Data, Logic, Action, Security
+- 10 Core Modules: Ontology, Data Connection, Data Pipelines & Time Series, Workshop, Slate, Contour, Quiver, HyperAuto, Vertex, AIP Logic/Evals & Data Governance
+- Graph Nodes: Palantir Foundry, Enterprise Ontology, AIP Logic & Evals, OSDK, Cloud Lakehouses, Pharma Clinical Systems, BFSI Risk Graphs
+
+## Canonical Endpoints
+- Web: /
+- Markdown: /index.md
+- Contact: connect@centillionlabs.com
+
+Note: Centillion Labs is an independent consultancy. Palantir, Foundry, and AIP are trademarks of Palantir Technologies Inc.
