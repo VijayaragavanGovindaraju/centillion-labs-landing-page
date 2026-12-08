@@ -627,12 +627,235 @@ button {
   background: var(--paper);
 }
 
+.palantir-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  align-items: center;
+  gap: 48px;
+  margin-bottom: clamp(36px, 4.5vw, 52px);
+}
+
+.palantir-hero-copy {
+  min-width: 0;
+}
+
+.palantir-hero-action {
+  min-width: 0;
+  width: 100%;
+}
+
 .palantir-body {
   max-width: 740px;
   color: var(--muted);
   font-size: clamp(18px, 1.5vw, 22px);
   line-height: 1.55;
-  margin-bottom: 36px;
+  margin-bottom: 0;
+}
+
+.hold-workbench-wrap {
+  width: 100%;
+}
+
+.hold-workbench-module {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 28px;
+  background: #080a09;
+  color: #ffffff;
+  border: 1px solid #080a09;
+  border-radius: 0px;
+  box-shadow: 0 20px 40px rgba(8, 10, 9, 0.12);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease),
+    box-shadow 160ms var(--ease);
+}
+
+.hold-workbench-module:hover {
+  box-shadow: 0 24px 48px rgba(8, 10, 9, 0.18);
+}
+
+.hold-workbench-module.is-holding,
+.hold-workbench-module.is-launching {
+  transform: scale(0.98);
+  box-shadow: 0 12px 26px rgba(8, 10, 9, 0.22);
+}
+
+.hold-workbench-status {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-bottom: 18px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.hold-workbench-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #4ade80;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.65);
+  animation: workbench-emerald-pulse 2s ease-out infinite;
+}
+
+.hold-workbench-status-text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.hold-workbench-dial {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+}
+
+.hold-workbench-radar {
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  pointer-events: none;
+  animation: workbench-radar-pulse 2.4s var(--ease) infinite;
+}
+
+.hold-workbench-ring {
+  display: block;
+  overflow: visible;
+}
+
+.hold-workbench-ring-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.16);
+}
+
+.hold-workbench-ring-progress {
+  fill: none;
+  stroke: #ffffff;
+  stroke-linecap: butt;
+}
+
+.hold-workbench-ring-progress.is-rewinding {
+  transition: stroke-dashoffset 250ms ease-out;
+}
+
+.hold-workbench-dial-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #ffffff;
+  pointer-events: none;
+}
+
+.hold-workbench-icon {
+  display: block;
+  opacity: 0.92;
+}
+
+.hold-workbench-readout {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+
+.hold-workbench-title {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.hold-workbench-sub {
+  min-height: 20px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.hold-workbench-sub.is-warning {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.hold-workbench-sub.is-launching {
+  color: #4ade80;
+  letter-spacing: 0.08em;
+}
+
+@keyframes workbench-emerald-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.65);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(74, 222, 128, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
+  }
+}
+
+@keyframes workbench-radar-pulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  75% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .palantir-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 440px) {
+  .hold-workbench-module {
+    padding: 22px 18px;
+  }
+
+  .hold-workbench-status-text {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
 }
 
 .palantir-pillars-grid {

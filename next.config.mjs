@@ -1,3 +1,7 @@
+const hiddenPageUrl = (
+  process.env.NEXT_PUBLIC_HIDDEN_PAGE_URL?.trim() || "https://vercel.app"
+).replace(/\/+$/, "");
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   devIndicators: false,
@@ -10,6 +14,12 @@ const nextConfig = {
       { source: "/home.md", destination: "/api/markdown" },
       { source: "/company.md", destination: "/api/markdown" },
       { source: "/\\.md", destination: "/api/markdown" },
+      ...(hiddenPageUrl !== "/workbench"
+        ? [
+            { source: "/workbench", destination: `${hiddenPageUrl}` },
+            { source: "/workbench/:path*", destination: `${hiddenPageUrl}/:path*` },
+          ]
+        : []),
     ];
   },
 };

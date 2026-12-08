@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { useReducedMotion } from "@/lib/reducedMotion";
 import { c } from "@/lib/content";
+import HoldToLaunchWorkbench from "@/components/nordan/HoldToLaunchWorkbench";
 
 export default function PalantirSection() {
   const rootRef = useRef<HTMLElement>(null);
@@ -39,9 +40,17 @@ export default function PalantirSection() {
       id="palantir"
     >
       <div className="container">
-        <span className="eyebrow fade-in">{c.palantirSection.eyebrow}</span>
-        <h2 className="fade-in">{c.palantirSection.title}</h2>
-        <p className="palantir-body fade-in">{c.palantirSection.body}</p>
+        <div className="palantir-hero-grid">
+          <div className="palantir-hero-copy">
+            <span className="eyebrow fade-in">{c.palantirSection.eyebrow}</span>
+            <h2 className="fade-in">{c.palantirSection.title}</h2>
+            <p className="palantir-body fade-in">{c.palantirSection.body}</p>
+          </div>
+
+          <div className="palantir-hero-action">
+            <HoldToLaunchWorkbench />
+          </div>
+        </div>
 
         <div className="palantir-pillars-grid">
           {c.palantirSection.pillars.map((pillar) => (
