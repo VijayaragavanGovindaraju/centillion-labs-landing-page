@@ -557,7 +557,7 @@ export default function GreenBookExplorer() {
                 02 // 10 CORE FOUNDRY &amp; AIP MODULES
               </span>
               <p className="gb-subnote">
-                Filter by domain or hover any module card to pause and inspect
+                Filter by domain or hover over any module card to pause and inspect
                 how Centillion configures it in production.
               </p>
             </div>
@@ -670,7 +670,7 @@ export default function GreenBookExplorer() {
                 03 // THREE ENGINEERING TRACKS AROUND THE ONTOLOGY
               </span>
               <p className="gb-subnote">
-                Explore how Foundry modules map across data engineering,
+                Explore how Foundry modules support data engineering,
                 frontline applications, and governed AI inside a continuous 3D
                 cylindrical carousel.
               </p>
@@ -684,7 +684,7 @@ export default function GreenBookExplorer() {
               />
               <span>
                 {reducedMotion
-                  ? "REDUCED MOTION // MANUAL SELECT"
+                  ? "REDUCED MOTION // MANUAL SELECTION"
                   : isCylinderPaused
                     ? "PAUSED // INSPECTING"
                     : "AUTO-ROTATING // HOVER TO INSPECT"}
@@ -740,7 +740,7 @@ export default function GreenBookExplorer() {
               onPointerMove={handleCylinderPointerMove}
               onPointerUp={handleCylinderPointerUp}
               onPointerCancel={handleCylinderPointerUp}
-              aria-label="Interactive 3D cylindrical carousel of engineering tracks. Drag horizontally or hover to pause."
+              aria-label="Interactive 3D cylindrical carousel of engineering tracks. Drag horizontally or hover over the carousel to pause it."
             >
               <div className="gb-cyl-depth">
                 <div className="gb-cyl-drum" ref={cylinderRef}>

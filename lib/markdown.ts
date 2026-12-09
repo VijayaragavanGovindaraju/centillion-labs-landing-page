@@ -39,7 +39,7 @@ export function generateCentillionMarkdown(): string {
   const greenBookTracks = c.greenBook.tracks
     .map(
       (track) =>
-        `- **Track ${track.code} — ${track.direction} (${track.title}):** ${track.summary} ${track.body} **Mapped Modules:** ${track.mappedModules.join(", ")}.`,
+        `- **Track ${track.code} — ${track.direction} (${track.title}):** ${track.summary} ${track.body} **Mapped Modules:** ${track.mappedModules.join(", ")}`,
     )
     .join("\n");
 
@@ -66,12 +66,16 @@ export function generateCentillionMarkdown(): string {
 title: ${c.metaTitle}
 organization: ${c.brand}
 url: ${SITE_URL}
-domains: [Pharma, BFSI, Enterprise Ontology, Palantir Foundry & AIP]
+domains: [Pharma, BFSI, Enterprise Ontology, Palantir Foundry, Palantir AIP]
 agent_endpoints: ["/index.md", "/llms.txt", "/api/markdown"]
 content_negotiation: "Accept: text/markdown"
 ---
 
 # ${c.metaTitle}
+
+*${c.heroMetaLeft}*
+
+*${c.heroMetaRight}*
 
 > ${c.heroSubtitle}
 
@@ -89,31 +93,33 @@ ${trustGuarantees}
 
 ## Core Positioning
 
-**${c.missionTitle}**
+### ${c.missionTitle}
 
 ${c.missionBody}
 
 ## Industry Verticals
 
-### 01 // Pharma & Life Sciences
+### ${c.pharma.eyebrow}
 
 **${c.pharma.title}**
 
 ${pharmaLines}
 
-### 02 // Banking, Financial Services & Insurance (BFSI)
+### ${c.bfsi.eyebrow}
 
 **${c.bfsi.title}**
 
 ${bfsiLines}
 
-## Centillion Labs' End-to-End Service Offerings
+## ${c.offeringsTitle}
 
 ${c.offeringsLead}
 
 ${offeringsSection}
 
-## Modern Data Platforms: ${c.backbone.title}
+## Modern Data Platforms
+
+### ${c.backbone.title}
 
 *${c.backbone.eyebrow}*
 
@@ -124,6 +130,8 @@ ${backbonePillars}
 ## Palantir Green Book Architecture Explorer
 
 *${c.greenBook.eyebrow}*
+
+### ${c.greenBook.title}
 
 ${c.greenBook.lead}
 
@@ -141,13 +149,15 @@ ${greenBookTracks}
 
 ## Advisory & Delivery Blueprint
 
-### ${c.advisory.subheadline}
+### ${c.advisory.title}
+
+${c.advisory.subheadline}
 
 ${c.advisory.body}
 
 ${qualificationsSection}
 
-### How advisory runs: 01–04
+### ${c.advisory.timingTitle}
 
 ${c.advisory.timingNote}
 
@@ -155,7 +165,7 @@ ${advisorySteps}
 
 ## Contact & Engagement
 
-${c.contact.title}
+### ${c.contact.title}
 
 - **Email:** [${c.email}](mailto:${c.email})
 - **Engagement:** ${c.contact.triggerLabel}

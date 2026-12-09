@@ -144,8 +144,8 @@ export default function HoldToLaunchWorkbench() {
   const subLabel = isLaunching
     ? "ACCESS GRANTED // LAUNCHING..."
     : showEarlyHint
-      ? "Keep holding for 0.5s..."
-      : "Press & hold for 0.5s to launch simulation";
+      ? "Keep holding for 0.5 seconds."
+      : "Press and hold for 0.5 seconds to launch the simulation.";
 
   const strokeDashoffset = RING_CIRCUMFERENCE * (1 - progress / 100);
 

@@ -56,7 +56,7 @@ export default function HeroSection() {
             sizes="100vw"
             className="hero-video"
             src={c.heroPoster}
-            alt="Centillion Labs enterprise architecture showcase"
+            alt="Enterprise architecture showcase from Centillion Labs"
           />
         ) : (
           <video
