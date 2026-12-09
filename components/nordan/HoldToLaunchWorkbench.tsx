@@ -19,6 +19,7 @@ export default function HoldToLaunchWorkbench() {
   const [isLaunching, setIsLaunching] = useState(false);
   const [showEarlyHint, setShowEarlyHint] = useState(false);
 
+  const isMountedRef = useRef(true);
   const isHoldingRef = useRef(false);
   const isLaunchingRef = useRef(false);
   const startTimeRef = useRef(0);
@@ -41,7 +42,13 @@ export default function HoldToLaunchWorkbench() {
     }
   }, []);
 
-  useEffect(() => clearTimers, [clearTimers]);
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      clearTimers();
+    };
+  }, [clearTimers]);
 
   const startHold = useCallback(() => {
     if (isHoldingRef.current || isLaunchingRef.current) return;
@@ -77,11 +84,28 @@ export default function HoldToLaunchWorkbench() {
         setIsLaunching(true);
         setProgress(100);
 
-        launchTimerRef.current = window.setTimeout(() => {
+        void (async () => {
+          const flashDelay = new Promise<void>((resolve) => {
+            launchTimerRef.current = window.setTimeout(() => {
+              launchTimerRef.current = null;
+              resolve();
+            }, LAUNCH_FLASH_MS);
+          });
+
+          try {
+            await Promise.all([
+              fetch("/api/unlock-workbench", { method: "POST" }),
+              flashDelay,
+            ]);
+          } catch {
+            await flashDelay;
+          }
+
+          if (!isMountedRef.current) return;
           // /workbench is an external proxy rewrite in next.config.mjs, so full navigation is required.
           // eslint-disable-next-line @next/next/no-location-assign-relative-destination
           window.location.assign(WORKBENCH_PATH);
-        }, LAUNCH_FLASH_MS);
+        })();
         return;
       }
 

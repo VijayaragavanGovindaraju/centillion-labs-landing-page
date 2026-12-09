@@ -34,7 +34,28 @@ function prefersMarkdown(acceptHeader: string | null): boolean {
   return markdownQ >= htmlQ;
 }
 
+const WORKBENCH_COOKIE = "cl_wb_unlocked";
+const ROBOTS_NOINDEX_HEADER = "noindex, nofollow, noarchive";
+
 export function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+
+  if (pathname === "/workbench" || pathname.startsWith("/workbench/")) {
+    const isUnlocked = request.cookies.get(WORKBENCH_COOKIE)?.value === "1";
+    if (!isUnlocked) {
+      const response = NextResponse.redirect(
+        new URL("/#palantir", request.url),
+        307,
+      );
+      response.headers.set("X-Robots-Tag", ROBOTS_NOINDEX_HEADER);
+      return response;
+    }
+
+    const response = NextResponse.next();
+    response.headers.set("X-Robots-Tag", ROBOTS_NOINDEX_HEADER);
+    return response;
+  }
+
   if (prefersMarkdown(request.headers.get("accept"))) {
     return NextResponse.rewrite(new URL("/api/markdown", request.url));
   }
@@ -45,5 +66,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: "/",
+  matcher: ["/", "/workbench", "/workbench/:path*"],
 };
