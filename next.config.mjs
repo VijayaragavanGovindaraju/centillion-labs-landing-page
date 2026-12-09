@@ -16,8 +16,8 @@ const nextConfig = {
       { source: "/\\.md", destination: "/api/markdown" },
       ...(hiddenPageUrl !== "/workbench"
         ? [
-            { source: "/workbench", destination: `${hiddenPageUrl}/workbench/` },
-            { source: "/workbench/:path*", destination: `${hiddenPageUrl}/workbench/:path*` },
+            { source: "/workbench", destination: `${hiddenPageUrl}/` },
+            { source: "/workbench/:path*", destination: `${hiddenPageUrl}/:path*` },
           ]
         : []),
     ];
