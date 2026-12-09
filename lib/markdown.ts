@@ -7,9 +7,6 @@ export const MARKDOWN_HEADERS = {
   Vary: "Accept",
 } as const;
 
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://centillion-plat.vercel.app";
-
 export function generateCentillionMarkdown(): string {
   const pharmaLines = c.pharma.lines.map((line) => `- ${line}`).join("\n");
   const bfsiLines = c.bfsi.lines.map((line) => `- ${line}`).join("\n");
@@ -65,10 +62,7 @@ export function generateCentillionMarkdown(): string {
   return `---
 title: ${c.metaTitle}
 organization: ${c.brand}
-url: ${SITE_URL}
 domains: [Pharma, BFSI, Enterprise Ontology, Palantir Foundry, Palantir AIP]
-agent_endpoints: ["/index.md", "/llms.txt", "/api/markdown"]
-content_negotiation: "Accept: text/markdown"
 ---
 
 # ${c.metaTitle}
@@ -169,7 +163,6 @@ ${advisorySteps}
 
 - **Email:** [${c.email}](mailto:${c.email})
 - **Engagement:** ${c.contact.triggerLabel}
-- **Agent Endpoints:** [\`/index.md\`](/index.md), [\`/llms.txt\`](/llms.txt), or request \`/\` with \`Accept: text/markdown\`
 - **Legal:** ${c.legal}
 `;
 }
